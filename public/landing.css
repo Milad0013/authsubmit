@@ -1,0 +1,142 @@
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnkeWQb9Lalw7C89LCG6X_PHuLik05LFOI4VJJDeLZglEWN0Hyd8ZB2wLeJiw3N-oMdbE&usqp=CAU');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: left;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(91, 97, 103, 0.914);
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+.logo img {
+    height: 30px;
+}
+
+.nav-links .nav-item {
+    position: relative;
+    margin: 0 15px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-links .nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #77a1d8;
+    transition: width 0.3s ease;
+}
+
+.nav-links .nav-item:hover::after {
+    width: 100%;
+}
+
+.nav-links .nav-item:hover {
+    color: #77a1d8;
+}
+
+.nav-buttons .button {
+    padding: 10px 20px;
+    margin-left: 10px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.login {
+    background-color: transparent;
+    color: #77a1d8;
+    border: 2px solid #77a1d8;
+}
+
+.signup {
+    background-color: transparent;
+    color: #77a1d8;
+    border: 2px solid #77a1d8;
+}
+
+.button:hover, .get-started-button:hover {
+    background-color: #054a94;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    margin-top: 5px;
+    padding-left: 10%; /* Consistent with body padding for large screens */
+    width: 40%; /* Adjust based on the space you want to take up */
+}
+
+.main-heading {
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.sub-heading {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.get-started-button {
+    padding: 15px 35px;
+    margin-top: 20px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: bold;
+    background-color: #77a1d8;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        position: static;
+    }
+
+    .nav-links, .nav-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+.image-right {
+    position:absolute;
+    bottom: 200px; /* adjust as needed */
+    left: 1000px; /* adjust as needed */
+    width: 40%;
+    height: 60%;
+    border-radius: 10px; /* adjust as needed */
+    box-shadow: 0 0 5px rgba(10, 10, 10, 80);
+}
+
+
+

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page</title>
+    <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="/" class="logo">
+                <img src="https://media.discordapp.net/attachments/451448849471373312/1213246056683544596/image.png?ex=661075f0&is=65fe00f0&hm=6ac93b19c29fec6d9ab25924dc76b9462ae253f5eba8dfef1c530504ca2c283a&=&format=webp&quality=lossless&width=1572&height=340" alt="Company Logo">
+            </a>
+            <div class="nav-links">
+                <a href="/features" class="nav-item">Features</a>
+                <a href="/contact" class="nav-item">Contact</a>
+                <a href="/feedback" class="nav-item">Feedback</a>
+            </div>
+            <div class="nav-buttons">
+                <a href="/login" class="button login">Login</a>
+                <a href="/signup" class="button signup">Sign Up</a>
+            </div>
+        </nav>
+    </header>
+    
+    <main>
+        <section class="main-content">
+            <p class="main-heading">AuthSubmit is a state-of-the-art solution designed to enhance organizational efficiency in managing and completing assignments.</p>
+            <img src="https://www.onlineassignmentshelp.com/blog/wp-content/uploads/2019/10/Blog-05.png" alt="An image" class="image-right">
+            <p class="sub-heading">Welcome to AuthSubmit's workflow enhancement platform. <br><br> Here, employees can swiftly submit their work, managers review submissions efficiently, and deadlines are met with ease. <br> <br> The intuitive interface ensures a seamless experience, fostering a culture of punctuality and completeness.</p>
+            <a href="/signup" class="get-started-button">Get Started</a>
+
+        </section>
+    </main>
+    <script src=>async function postData(url = 'http://127.0.0.1:5500/signup.html', data = {}) {
+        // Default options are marked with *
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+        });
+        return response.json();
+    }
+    const user = JSON.parse(localStorage.getItem('user'))
+    // Add a click listener for Submit
+    let submit = document.getElementById("submit");
+    submit.addEventListener("click", (event) => {
+        event.preventDefault(); // Prevent the default form submission
+        let username = document.getElementById("username").value;
+        let email = document.getElementById("email").value;
+        let password = document.getElementById("password").value;
+        let confirmPassword = document.getElementById("confirmPassword").value;
+
+        // Check if passwords match
+        if(password !== confirmPassword) {
+            alert("Passwords do not match. Please try again.");
+            return; // Exit the function if passwords do not match
+        }
+
+        console.log("Submitting this data", username, email, password);
+        // Assuming you want to post data to a specific endpoint
+        // postData('your-endpoint-url', { username, email, password }).then(data => {
+        //     console.log(data); // JSON response from the server
+        // });
+        postData("/signup",{email,password})
+    })
+</script></script>
+</body>
+</html>

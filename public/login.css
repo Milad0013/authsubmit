@@ -1,0 +1,142 @@
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-image: url('https://www.bhmpics.com/downloads/plain-pastel-background/26.purple-simple-pastel-soft-color-for-background-purple-plain-color-for-vector-id1252705970.jpg'); /* Re-added the background image */
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-container {
+    background: #ffffff; /* White background for the form container */
+    border-radius: 10px;
+    padding: 40px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 300px; /* Set a fixed width for the login container */
+}
+
+
+.login-form h2 {
+    text-align: center;
+    color: #001f3f; /* Navy blue for the heading */
+    margin-bottom: 30px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #001f3f; /* Navy blue border */
+    border-radius: 20px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #77a1d8; /* Bright orange for focus */
+}
+
+.input-group select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #001f3f; /* Navy blue border */
+    border-radius: 20px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.input-group select:focus {
+    border-color: #77a1d8; /* Bright orange for focus */
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+     font-size: 0.9em;
+}
+
+.remember-me input {
+    margin-right: 5px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #77a1d8; /* Bright orange for buttons */
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #054a94; /* A darker orange for hover effect */
+}
+
+.forgot-password {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.forgot-password a {
+    color: #001f3f; /* Navy blue for the link */
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.forgot-password a:hover {
+    color: #77a1d8; /* Bright orange for hover */
+}
+
+.return-main {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: #77a1d8; /* Bright orange background */
+    color: white; /* White text */
+    padding: 10px 15px; /* Reduced padding to make the button smaller */
+    text-decoration: none;
+    border: 1px solid #77a1d8; /* Bright orange border */
+    border-radius: 20px; /* Rounded corners */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 0.8em; /* Smaller font size */
+    transition: all 0.3s ease; /* Smooth transition for hover effects */
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
+    font-weight: bold;
+    cursor: pointer; /* Ensures the cursor changes to a pointer to indicate a clickable button */
+}
+
+.return-main:hover {
+    background-color: #054a94; /* Slightly darker orange on hover */
+    border-color: #054a94; /* Border color changes on hover as well */
+}
+
+
+.create-account-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: transparent;
+    color: #001f3f; /* Navy blue text */
+    border: 2px solid #001f3f; /* Navy blue border */
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    text-decoration: none;
+}
+
+.create-account-btn:hover {
+    background-color: #001f3f; /* Navy blue background on hover */
+    color: white;
+}

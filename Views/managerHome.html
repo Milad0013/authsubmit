@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Manager Page</title>
+        <link rel="stylesheet" href="managerHome.css">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    </head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-">
+            <a class="navbar-brand" href="#" style="color: rgb(255, 255, 255);">Manager Dashboard</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" id="logoutButton" href="#" style="color: rgb(255, 255, 255);">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    
+    <main class="container">
+        <section class="add-assignment">
+            <h2>Add New Assignment</h2>
+            <button id="addAssignmentBtn" class="btn btn-success">Add Assignment</button>
+        </section>
+        <section class="assignments">
+            <h2>Your Assignments</h2>
+            <table id="assignmentTable" class="table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Assigned To</th>
+                        <th>Due Date</th>
+                        <th>Submission Date</th>
+                        <th>Status</th>
+                        <th>Comments</th>
+                        <th>Attachments</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <footer class="footer mt-auto py-3 bg- text-white">
+        <div class="container text-center">
+            <p>AuthSubmit</p>
+        </div>
+    </footer>
+    <!-- Modal for adding new assignment -->
+    <div id="addAssignmentModal" class="modal fade">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Assignment</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="addAssignmentForm">
+                        <div class="form-group">
+                            <label for="title">Title:</label>
+                            <input type="text" class="form-control" id="title" name="title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Description:</label>
+                            <textarea class="form-control" id="description" name="description" rows="4" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="assignTo">Assign To:</label>
+                            <input type="text" class="form-control" id="assignTo" name="assignTo" autocomplete="off">
+                            <datalist id="matchList"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label for="dueDate">Due Date:</label>
+                            <input type="text" class="form-control" id="dueDate" name="dueDate" required autocomplete="off">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Assignment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="commentsModal" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Comments</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <!-- Comments will be displayed here -->
+                </div>
+                <div class="modal-footer">
+                    <form id="commentsForm">
+                        <input type="hidden" id="commentsAssignmentTitle">
+                        <div class="form-group">
+                            <label for="commentText">Add Comment:</label>
+                            <textarea class="form-control" id="commentText" name="commentText" rows="3" required></textarea>
+                        </div>
+                        <input type="hidden" id="commentsAssignmentId">
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="attachmentsModal" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Attachments</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body" id="attachmentsList">
+                    <!-- Attachment buttons will be added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="updateAssignmentModal" class="modal fade">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Update Assignment</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="updateAssignmentForm">
+                        <input type="hidden" id="updateAssignmentId">
+                        <div class="form-group">
+                            <label for="updateTitle">Title:</label>
+                            <input type="text" class="form-control" id="updateTitle" name="title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateDescription">Description:</label>
+                            <textarea class="form-control" id="updateDescription" name="description" rows="4" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateAssignTo">Assign To:</label>
+                            <input type="text" class="form-control" id="updateAssignTo" name="assignTo" autocomplete="off">
+                            <datalist id="updateMatchList"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label for="updateDueDate">Due Date:</label>
+                            <input type="text" class="form-control" id="updateDueDate" name="dueDate" required autocomplete="off">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Assignment</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="assignmentReviewModal" class="modal fade">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Request Changes</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="assignmentReviewForm">
+                        <input type="hidden" id="reviewAssignmentId">
+                        <div class="form-group">
+                            <label for="reviewComment">Comment:</label>
+                            <textarea id="reviewComment" name="reviewComment" class="form-control" rows="5"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="managerHome.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Page</title>
+    <link rel="stylesheet" href="feedback.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="/" class="logo">
+                <img src="https://media.discordapp.net/attachments/451448849471373312/1213246056683544596/image.png?ex=661075f0&is=65fe00f0&hm=6ac93b19c29fec6d9ab25924dc76b9462ae253f5eba8dfef1c530504ca2c283a&=&format=webp&quality=lossless&width=1572&height=340" alt="Company Logo">
+            </a>
+            <div class="nav-links">
+                <a href="/features" class="nav-item">Features</a>
+                <a href="/contact" class="nav-item">Contact</a>
+                <a href="/feedback" class="nav-item">Feedback</a>
+            </div>
+            <div class="nav-buttons">
+                <a href="/login" class="button login">Login</a>
+                <a href="/signup" class="button signup">Sign Up</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="main-content">
+            <h2 class="main-heading">We'd love to hear 
+                <br>
+                from you</h2>
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" rows="4" required></textarea>
+                </div>
+                <button type="submit" id="submitFeedback" class="get-started-button">Submit Feedback</button>
+            </form>
+            <img src="https://9ijakids.com/wp-content/uploads/2019/08/Feedback-PNG-Transparent-HD-Photo.png" alt="Image" class="main-content-image">
+        </section>
+    </main>
+    <script src="feedback.js"></script>
+</body>
+</html>
